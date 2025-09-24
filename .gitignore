@@ -1,0 +1,18 @@
+# Visual Studio fajlovi
+.vs/
+*.vscode/
+*.user
+*.suo
+
+# Build output
+bin/
+obj/
+Debug/
+Release/
+
+# System
+Thumbs.db
+*.log
+
+# Rider
+.idea/

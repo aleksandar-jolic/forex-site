@@ -1,0 +1,46 @@
+@{
+    var siteTitle = "FXProBot";
+}
+<!doctype html>
+<html lang="sr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@siteTitle - @ViewData["Title"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/site.css" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" asp-page="/Index">@siteTitle</a>
+            <nav class="nav" id="mainNav">
+                <a asp-page="/Index" asp-fragment="features">Karakteristike</a>
+                <a asp-page="/Index" asp-fragment="pricing">Cene</a>
+                <a asp-page="/Index" asp-fragment="faq">FAQ</a>
+                <a href="https://www.instagram.com/fxea.trading/" target="_blank" rel="noopener">Instagram</a>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Open Menu">☰</button>
+            <a class="btn btn-primary header-cta" asp-page="/Kupovina" asp-fragment="pricing">Naruči sada</a>
+        </div>
+    </header>
+
+    <main role="main" class="site-main">
+        
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>© @DateTime.UtcNow.Year @siteTitle. Sva prava zadržana.</div>
+        </div>
+    </footer>
+
+    <script src="/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
+
